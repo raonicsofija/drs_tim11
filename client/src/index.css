@@ -1,0 +1,426 @@
+:root {
+  --green: #2f5d3a;
+  --green-dark: #234a2c;
+  --bg: #f5f7f2;
+  --card: #fff;
+  --border: #dde3d8;
+  --muted: #5f6b5f;
+  --danger: #b3261e;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: #1f2a1f;
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1 {
+  margin-top: 0;
+}
+
+a {
+  color: var(--green);
+}
+
+/* --- Navigacija --- */
+.navbar {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 0.75rem 1.5rem;
+  background: var(--green);
+  color: #fff;
+  flex-wrap: wrap;
+}
+
+.navbar a {
+  color: #fff;
+  text-decoration: none;
+  opacity: 0.85;
+}
+
+.navbar a.active,
+.navbar a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.navbar .brand {
+  font-weight: 700;
+  opacity: 1;
+}
+
+.navbar nav,
+.nav-user {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.nav-user {
+  margin-left: auto;
+}
+
+.nav-profile {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.navbar button {
+  background: transparent;
+  border: 1px solid #fff;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+/* --- Forme --- */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 440px;
+}
+
+.form.wide {
+  max-width: 820px;
+}
+
+.form label,
+.image-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.form label.checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.75rem;
+}
+
+fieldset {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+input,
+select,
+textarea,
+button,
+.button {
+  font: inherit;
+  padding: 0.5rem;
+  border-radius: 4px;
+}
+
+input,
+select,
+textarea {
+  border: 1px solid var(--border);
+  background: #fff;
+}
+
+textarea {
+  resize: vertical;
+  width: 100%;
+}
+
+button,
+.button {
+  cursor: pointer;
+  background: var(--green);
+  color: #fff;
+  border: none;
+  text-decoration: none;
+  display: inline-block;
+}
+
+button:hover,
+.button:hover {
+  background: var(--green-dark);
+}
+
+button.secondary {
+  background: #e6ece2;
+  color: #1f2a1f;
+}
+
+button.danger {
+  background: var(--danger);
+}
+
+button.link {
+  background: none;
+  color: var(--danger);
+  padding: 0;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.error {
+  color: var(--danger);
+}
+
+.success {
+  color: var(--green);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.space-between {
+  justify-content: space-between;
+}
+
+.step-row {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+}
+
+.filters {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.filters input {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* --- Kartice --- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.trail-card {
+  padding: 0;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  transition: box-shadow 0.15s;
+}
+
+.trail-card:hover {
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.1);
+}
+
+.card-img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+
+.card-img.placeholder {
+  display: grid;
+  place-items: center;
+  font-size: 3rem;
+  background: linear-gradient(135deg, #c9d8c0, #8fae86);
+}
+
+.card-body {
+  padding: 0.75rem 1rem 1rem;
+}
+
+.card-body h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+}
+
+.card-body p {
+  margin: 0.3rem 0;
+}
+
+.badge {
+  font-size: 0.75rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  color: #fff;
+}
+
+.badge.easy {
+  background: #3b8c4a;
+}
+
+.badge.medium {
+  background: #c98a1b;
+}
+
+.badge.hard {
+  background: #b3261e;
+}
+
+.stars {
+  color: #d9a400;
+  letter-spacing: 1px;
+}
+
+.star-btn {
+  background: none;
+  color: #d9a400;
+  padding: 0 1px;
+  font-size: 1.3rem;
+}
+
+.star-btn:hover {
+  background: none;
+  transform: scale(1.15);
+}
+
+.pagination {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+/* --- Detalj staze --- */
+.trail-detail .hero {
+  width: 100%;
+  max-height: 380px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.trail-detail .actions {
+  margin: 1rem 0;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.4rem 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.facts dt {
+  font-weight: 600;
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.tags {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.tag {
+  background: #e6ece2;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+.steps li {
+  margin-bottom: 0.4rem;
+}
+
+.comments {
+  list-style: none;
+  padding: 0;
+  margin-top: 1rem;
+}
+
+.preview {
+  max-width: 260px;
+  max-height: 180px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.avatar.sm {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* --- Profil / admin --- */
+.two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 440px) minmax(0, 360px);
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (max-width: 800px) {
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+tr.highlight {
+  animation: flash 2s ease-out;
+}
+
+@keyframes flash {
+  from {
+    background: #fff3b0;
+  }
+  to {
+    background: transparent;
+  }
+}
